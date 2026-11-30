@@ -1,63 +1,31 @@
 # 🛒 RETAIL SALES ANALYSIS
-### SQL | Data Analytics | MySQL
+### SQL Data Analytics Project | MySQL
 
 <p align="center">
-  <img src="https://img.shields.io/badge/MySQL-Database-blue?style=for-the-badge&logo=mysql" />
-  <img src="https://img.shields.io/badge/SQL-Data%20Analysis-orange?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Project-Portfolio-success?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge" />
+
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-Data%20Analysis-orange?style=for-the-badge)
+![Project](https://img.shields.io/badge/Project-Portfolio-success?style=for-the-badge)
+
 </p>
 
 ---
 
-## 📌 TABLE OF CONTENTS
+## 📌 PROJECT OVERVIEW
 
-- [Overview](#-project-overview)
-- [Objectives](#-project-objectives)
-- [Dataset](#-dataset-information)
-- [Workflow](#-project-workflow)
-- [Data Cleaning](#-data-cleaning)
-- [Business Questions](#-business-questions--sql-solutions)
-- [SQL Skills](#-sql-skills-used)
-- [Key Insights](#-key-business-insights)
-- [Project Structure](#-project-structure)
-- [How to Run](#-how-to-run)
-- [Author](#-author)
+This project analyzes retail sales data using MySQL to identify sales trends, customer purchasing behavior, and product category performance.
 
----
-
-## 📖 PROJECT OVERVIEW
-
-This project focuses on analyzing retail sales data using **MySQL** to identify sales trends, customer purchasing behavior, and product category performance.
-
-The project follows a complete data analytics workflow, starting with database creation and data cleaning, followed by exploratory data analysis and business problem-solving using SQL queries.
-
-<details>
-<summary>🔍 <b>What does this project cover?</b></summary>
-
-- Retail sales performance analysis
-- Customer behavior analysis
-- Product category analysis
-- Monthly and yearly revenue trends
-- Top customer identification
-- Gender-based sales analysis
-- Time-based transaction analysis
-
-</details>
-
----
+The project includes database creation, data cleaning, exploratory data analysis, and solving real-world business questions using SQL.
 
 ## 🎯 PROJECT OBJECTIVES
 
-| No. | Objective |
-|---|---|
-| 01 | Analyze overall retail sales |
-| 02 | Identify top-performing categories |
-| 03 | Understand customer purchasing patterns |
-| 04 | Analyze monthly and yearly revenue |
-| 05 | Identify high-value customers |
-| 06 | Compare sales by gender |
-| 07 | Analyze orders by time shifts |
+- Analyze overall sales performance.
+- Identify top-performing product categories.
+- Understand customer purchasing behavior.
+- Analyze monthly and yearly sales trends.
+- Identify top customers.
+- Evaluate gender-wise sales performance.
+- Analyze sales based on transaction time.
 
 ---
 
@@ -72,48 +40,56 @@ The project follows a complete data analytics workflow, starting with database c
 | transaction_id | INT | Unique transaction ID |
 | sale_date | DATE | Transaction date |
 | sale_time | TIME | Transaction time |
-| customer_id | INT | Customer identifier |
+| customer_id | INT | Customer ID |
 | gender | VARCHAR | Customer gender |
 | age | INT | Customer age |
 | category | VARCHAR | Product category |
-| price_per_unit | FLOAT | Unit price |
+| price_per_unit | FLOAT | Price per unit |
 | quantity | INT | Quantity purchased |
 | cogs | FLOAT | Cost of goods sold |
 | total_sale | FLOAT | Total sales amount |
 
-<details>
-<summary>📊 <b>View Dataset Preview</b></summary>
-
-| transaction_id | gender | category | quantity | total_sale |
-|---|---|---|---|---|
-| 1 | Male | Clothing | 3 | 1500 |
-| 2 | Female | Beauty | 2 | 800 |
-| 3 | Male | Electronics | 1 | 2500 |
-
-*Illustrative preview, not actual dataset records.*
-
-</details>
-
 ---
 
-## 🔄 PROJECT WORKFLOW
+# 💻 SQL PROJECT
 
-```mermaid
-flowchart TD
-    A[Retail Sales Dataset] --> B[Database Creation]
-    B --> C[Data Exploration]
-    C --> D[Data Cleaning]
-    D --> E[SQL Analysis]
-    E --> F[Business Questions]
-    F --> G[Insights & Findings]
+## 1️⃣ DATABASE & TABLE CREATION
+
+```sql
+CREATE DATABASE Retail;
+
+USE Retail;
+
+DROP TABLE IF EXISTS retail_sales;
+
+CREATE TABLE retail_sales
+(
+    transaction_id INT PRIMARY KEY,
+    sale_date DATE,
+    sale_time TIME,
+    customer_id INT,
+    gender VARCHAR(15),
+    age INT,
+    category VARCHAR(15),
+    price_per_unit FLOAT,
+    quantity INT,
+    cogs FLOAT,
+    total_sale FLOAT
+);
+```
+
+### View Dataset
+
+```sql
+SELECT *
+FROM retail_sales;
 ```
 
 ---
 
-## 🧹 DATA CLEANING
+## 2️⃣ DATA CLEANING
 
-<details>
-<summary>1️⃣ Check Missing Values</summary>
+### Check NULL Values
 
 ```sql
 SELECT *
@@ -131,10 +107,7 @@ WHERE transaction_id IS NULL
    OR total_sale IS NULL;
 ```
 
-</details>
-
-<details>
-<summary>2️⃣ Remove NULL Records</summary>
+### Remove NULL Records
 
 ```sql
 DELETE FROM retail_sales
@@ -151,10 +124,7 @@ WHERE transaction_id IS NULL
    OR total_sale IS NULL;
 ```
 
-</details>
-
-<details>
-<summary>3️⃣ Standardize Gender Values</summary>
+### Standardize Gender Values
 
 ```sql
 UPDATE retail_sales
@@ -166,24 +136,18 @@ SET gender = 'Female'
 WHERE gender = 'F';
 ```
 
-</details>
-
-<details>
-<summary>4️⃣ Verify Cleaned Data</summary>
+### Verify Cleaned Data
 
 ```sql
 SELECT *
 FROM retail_sales;
 ```
 
-</details>
-
 ---
 
-## 📊 BUSINESS QUESTIONS & SQL SOLUTIONS
+# 📊 3️⃣ BUSINESS QUESTIONS & SQL SOLUTIONS
 
-<details>
-<summary>🟢 Q1. Retrieve all sales made on November 5, 2022.</summary>
+### 🟢 Q1. Retrieve all sales transactions made on November 5, 2022.
 
 ```sql
 SELECT *
@@ -191,10 +155,7 @@ FROM retail_sales
 WHERE sale_date = '2022-11-05';
 ```
 
-</details>
-
-<details>
-<summary>🟢 Q2. Find Clothing transactions with quantity greater than 2 in November 2022.</summary>
+### 🟢 Q2. Find all Clothing transactions where quantity is greater than 2 during November 2022.
 
 ```sql
 SELECT *
@@ -206,10 +167,7 @@ WHERE category = 'Clothing'
 ORDER BY quantity DESC;
 ```
 
-</details>
-
-<details>
-<summary>🟢 Q3. Calculate total revenue and transactions for each category.</summary>
+### 🟢 Q3. Calculate total revenue and total transactions for each product category.
 
 ```sql
 SELECT
@@ -221,10 +179,7 @@ GROUP BY category
 ORDER BY net_sales DESC;
 ```
 
-</details>
-
-<details>
-<summary>🟢 Q4. Find the average age of customers purchasing Beauty products.</summary>
+### 🟢 Q4. Find the average age of customers who purchased products from the Beauty category.
 
 ```sql
 SELECT
@@ -233,10 +188,7 @@ FROM retail_sales
 WHERE category = 'Beauty';
 ```
 
-</details>
-
-<details>
-<summary>🟢 Q5. Retrieve transactions where total sales exceeded 1000.</summary>
+### 🟢 Q5. Retrieve all transactions where total sales exceeded 1000.
 
 ```sql
 SELECT *
@@ -245,10 +197,7 @@ WHERE total_sale > 1000
 ORDER BY total_sale DESC;
 ```
 
-</details>
-
-<details>
-<summary>🟢 Q6. Calculate transactions by gender and category.</summary>
+### 🟢 Q6. Calculate the total number of transactions made by each gender in each product category.
 
 ```sql
 SELECT
@@ -260,19 +209,18 @@ GROUP BY gender, category
 ORDER BY gender, total_transactions DESC;
 ```
 
-</details>
-
-<details>
-<summary>🟡 Q7. Identify the highest-selling month in each year.</summary>
+### 🟡 Q7. Calculate total monthly sales for each year and identify the best-selling month in each year.
 
 ```sql
-WITH monthly_sales AS (
+WITH monthly_sales AS
+(
     SELECT
         YEAR(sale_date) AS year,
         MONTH(sale_date) AS month,
         SUM(total_sale) AS total_sales,
 
-        RANK() OVER (
+        RANK() OVER
+        (
             PARTITION BY YEAR(sale_date)
             ORDER BY SUM(total_sale) DESC
         ) AS rnk
@@ -286,10 +234,7 @@ FROM monthly_sales
 WHERE rnk = 1;
 ```
 
-</details>
-
-<details>
-<summary>🟢 Q8. Identify the top 5 customers based on total sales.</summary>
+### 🟢 Q8. Identify the top 5 customers based on their highest total sales.
 
 ```sql
 SELECT
@@ -301,10 +246,7 @@ ORDER BY total_sales DESC
 LIMIT 5;
 ```
 
-</details>
-
-<details>
-<summary>🟢 Q9. Calculate unique customers in each product category.</summary>
+### 🟢 Q9. Calculate the number of unique customers who purchased products from each category.
 
 ```sql
 SELECT
@@ -315,17 +257,20 @@ GROUP BY category
 ORDER BY unique_customers DESC;
 ```
 
-</details>
+### 🟡 Q10. Categorize transactions into Morning, Afternoon, and Evening shifts and count orders in each shift.
 
-<details>
-<summary>🟡 Q10. Categorize transactions into Morning, Afternoon, and Evening shifts.</summary>
+**Business Logic:**
+
+- Morning: Before 12:00 PM
+- Afternoon: 12:00 PM to before 6:00 PM
+- Evening: 6:00 PM onward
 
 ```sql
 SELECT
     CASE
-        WHEN sale_time < '12:00:00' THEN 'Morning'
-        WHEN sale_time < '18:00:00' THEN 'Afternoon'
-        ELSE 'Evening'
+        WHEN sale_time < '12:00:00' THEN 'MORNING'
+        WHEN sale_time < '18:00:00' THEN 'AFTERNOON'
+        ELSE 'EVENING'
     END AS shift,
 
     COUNT(*) AS total_orders
@@ -335,53 +280,75 @@ GROUP BY shift
 ORDER BY total_orders DESC;
 ```
 
-</details>
-
 ---
 
-## 🧠 SQL SKILLS USED
+## 🧠 4️⃣ SQL CONCEPTS & SKILLS USED
 
-<details>
-<summary>📚 <b>Explore SQL Concepts</b></summary>
-
-| SQL Concept | Usage |
+| SQL Concepts | Application |
 |---|---|
-| SELECT | Retrieve data |
-| WHERE | Filter records |
+| SELECT | Data retrieval |
+| WHERE | Data filtering |
 | AND / OR | Multiple conditions |
-| ORDER BY | Sort data |
-| GROUP BY | Group records |
-| SUM() | Calculate revenue |
-| COUNT() | Count transactions |
-| AVG() | Calculate averages |
-| ROUND() | Round numerical values |
-| DISTINCT | Find unique customers |
-| CASE WHEN | Conditional categorization |
-| CTE | Organize complex queries |
-| RANK() | Rank sales performance |
+| ORDER BY | Sorting |
+| GROUP BY | Data aggregation |
+| SUM() | Revenue calculation |
+| COUNT() | Transaction counting |
+| AVG() | Average calculation |
+| ROUND() | Numerical rounding |
+| DISTINCT | Unique customers |
+| CASE WHEN | Conditional logic |
+| CTE | Complex query organization |
+| RANK() | Ranking |
 | Window Functions | Advanced analysis |
 | YEAR() / MONTH() | Date analysis |
 
-</details>
+---
+
+## 💡 5️⃣ BUSINESS INSIGHTS
+
+This project helps identify:
+
+- Top revenue-generating product categories.
+- Best-performing months across different years.
+- Highest-value customers.
+- Gender-wise purchasing patterns.
+- Most active transaction shifts.
+- Customer distribution across categories.
+
+*Actual numerical findings should be added after executing the queries.*
 
 ---
 
-## 💡 KEY BUSINESS INSIGHTS
+## 🔄 6️⃣ PROJECT WORKFLOW
 
-The project is designed to identify:
-
-- 🛍️ Highest revenue-generating product categories.
-- 📅 Best-performing sales months.
-- 👥 Top revenue-generating customers.
-- 🚻 Gender-wise purchasing patterns.
-- ⏰ Most active transaction shifts.
-- 📈 Customer distribution across categories.
-
-*Actual findings and numerical results can be added after executing the SQL queries.*
+```text
+Dataset
+   ↓
+Database Creation
+   ↓
+Data Cleaning
+   ↓
+Exploratory Data Analysis
+   ↓
+Business Questions
+   ↓
+SQL Query Execution
+   ↓
+Business Insights
+```
 
 ---
 
-## 🗂️ PROJECT STRUCTURE
+## 🛠️ 7️⃣ TOOLS & TECHNOLOGIES
+
+- MySQL
+- SQL
+- MySQL Workbench
+- GitHub
+
+---
+
+## 📁 8️⃣ PROJECT STRUCTURE
 
 ```text
 Retail-Sales-Analysis/
@@ -392,42 +359,23 @@ Retail-Sales-Analysis/
 ├── SQL/
 │   └── retail_sales_analysis.sql
 │
-├── README.md
+├── Screenshots/
+│   └── query_results.png
 │
-└── Screenshots/
-    └── query_results.png
+└── README.md
 ```
 
 ---
 
-## ⚙️ HOW TO RUN THIS PROJECT
+## 🚀 9️⃣ HOW TO RUN THE PROJECT
 
 1. Clone this repository.
 2. Open MySQL Workbench.
 3. Create the Retail database.
 4. Import the retail sales dataset.
-5. Open `retail_sales_analysis.sql`.
-6. Execute the SQL queries.
-7. Explore the business analysis results.
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
----
-
-## 🛠️ TOOLS & TECHNOLOGIES
-
-<p>
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white" />
-<img src="https://img.shields.io/badge/SQL-Database-blue?style=flat" />
-<img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" />
-</p>
-
-- MySQL
-- SQL
-- GitHub
-- MySQL Workbench
+5. Open the SQL project file.
+6. Execute the queries.
+7. Analyze the results.
 
 ---
 
@@ -440,7 +388,9 @@ Skills: SQL | Excel | Python | Power BI
 ---
 
 <p align="center">
-  <b>⭐ If you find this project useful, don't forget to star this repository!</b>
-  <br/>
-  <i>Learning SQL through real-world business problems.</i>
+
+⭐ **If you find this project useful, give this repository a star!**
+
+*Turning Retail Data into Business Insights using SQL.*
+
 </p>
