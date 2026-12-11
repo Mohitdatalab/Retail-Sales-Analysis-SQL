@@ -379,7 +379,7 @@ Retail-Sales-Analysis/
 
 ---
 
-## 👨‍💻 AUTHOR
+## 👨‍💻 MOHIT
 
 **Data Analyst Aspirant**
 
